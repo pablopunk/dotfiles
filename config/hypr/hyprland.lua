@@ -13,14 +13,27 @@ omarchy_default_bindings = false
 -- Load Omarchy defaults.
 require("default.hypr.omarchy")
 
--- Put your personal overrides in these files. They're loaded after Omarchy's
--- defaults so package updates can improve the defaults without rewriting your
--- ~/.config/hypr files.
-require("hypr.monitors")
-require("hypr.input")
-require("hypr.bindings")
-require("hypr.looknfeel")
-require("hypr.autostart")
+-- Personal overrides, loaded after Omarchy's defaults so package updates can
+-- improve the defaults without rewriting ~/.config/hypr files.
+--
+-- Each file is optional: a missing one is skipped instead of aborting the whole
+-- config (which is what happened when monitors.lua was removed from this repo).
+-- Real errors inside a file that does exist are still raised.
+local function optional(mod)
+  local ok, err = pcall(require, mod)
+  if not ok and not tostring(err):find("module '" .. mod .. "' not found", 1, true) then
+    error(err, 0)
+  end
+end
+
+-- Monitors are not tracked in this repo: always use Omarchy's stock config.
+local omarchy_path = os.getenv("OMARCHY_PATH") or "/usr/share/omarchy"
+pcall(dofile, omarchy_path .. "/config/hypr/monitors.lua")
+
+optional("hypr.input")
+optional("hypr.bindings")
+optional("hypr.looknfeel")
+optional("hypr.autostart")
 
 -- Toggle config flags dynamically.
 require("default.hypr.toggles")

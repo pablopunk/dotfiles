@@ -27,9 +27,14 @@ local function optional(mod)
   end
 end
 
--- Monitors are not tracked in this repo: always use Omarchy's stock config.
-local omarchy_path = os.getenv("OMARCHY_PATH") or "/usr/share/omarchy"
-pcall(dofile, omarchy_path .. "/config/hypr/monitors.lua")
+-- Monitors are machine-local (config/hypr/monitors.lua is gitignored), so the
+-- display scaling set from Omarchy survives reloads. Without that file, use
+-- Omarchy's stock config.
+if package.searchpath("hypr.monitors", package.path) then
+  require("hypr.monitors")
+else
+  pcall(dofile, (os.getenv("OMARCHY_PATH") or "/usr/share/omarchy") .. "/config/hypr/monitors.lua")
+end
 
 optional("hypr.input")
 optional("hypr.bindings")

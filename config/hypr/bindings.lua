@@ -10,6 +10,18 @@ local SUPER_SHIFT = SUPER .. " + SHIFT"
 local HYPER = SUPER .. " + CTRL + ALT"
 local HYPER_SHIFT = HYPER .. " + SHIFT"
 
+-- Bindings in this file replace Omarchy's defaults on the same keys instead of
+-- running alongside them. Only the first bind of a key drops the default, so a
+-- press/release pair can share it.
+local claimed = {}
+local function bind(keys, ...)
+  if not claimed[keys] then
+    hl.unbind(keys)
+    claimed[keys] = true
+  end
+  o.bind(keys, ...)
+end
+
 local function combo(modifier, key)
   return modifier .. " + " .. key
 end
@@ -19,22 +31,21 @@ local function bind_hyper(key, description, dispatcher)
   local hyper_key = combo(HYPER, key)
 
   hl.unbind(super_key)
-  hl.unbind(hyper_key)
-  o.bind(hyper_key, description, dispatcher)
+  bind(hyper_key, description, dispatcher)
 end
 
 -- Toggle Mousetrap's keyboard grid.
 -- Hyprland 0.56.2 silently drops "SPACE"-keysym binds with SHIFT during
 -- config load, so the bind uses the space keycode (57) instead of the keysym.
 hl.unbind(combo(SUPER_SHIFT, "SPACE"))  -- was: Toggle top bar
-o.bind("SUPER + SHIFT + code:57", "Toggle Mousetrap", hl.dsp.global("mousetrap:toggle"))
+bind("SUPER + SHIFT + code:57", "Toggle Mousetrap", hl.dsp.global("mousetrap:toggle"))
 
 -- Omarchy menu (default disabled via omarchy_default_bindings).
--- o.bind(combo(SUPER, "SPACE"), "Omarchy menu", { menu = "root" })
+-- bind(combo(SUPER, "SPACE"), "Omarchy menu", { menu = "root" })
 
 -- Close the active window.
 hl.unbind(combo(SUPER, "W"))  -- was: Close window
-o.bind(combo(SUPER, "Q"), "Close window", hl.dsp.window.close())
+bind(combo(SUPER, "Q"), "Close window", hl.dsp.window.close())
 
 -- New terminal: HYPER+T (replaces SUPER+RETURN).
 hl.unbind(combo(SUPER, "RETURN"))  -- was: Terminal
@@ -166,16 +177,16 @@ for _, binding in ipairs(directional_bindings) do
 end
 
 -- fullscreen and floating
-o.bind(combo(HYPER, "F"), "Toggle window floating", hl.dsp.window.float({ action = "toggle" }))
-o.bind(combo(HYPER_SHIFT, "F"), "Zoom window to edges", hl.dsp.window.fullscreen({ mode = "maximized" }))
--- o.bind("SUPER + CTRL + ALT + SHIFT + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+bind(combo(HYPER, "F"), "Toggle window floating", hl.dsp.window.float({ action = "toggle" }))
+bind(combo(HYPER_SHIFT, "F"), "Zoom window to edges", hl.dsp.window.fullscreen({ mode = "maximized" }))
+-- bind("SUPER + CTRL + ALT + SHIFT + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 
 -- Toggle workspace layout (dwindle <-> scrolling) with HYPER+A.
 bind_hyper("A", "Toggle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
 
 -- Pseudo window: HYPER+P (replaces SUPER+P).
 hl.unbind(combo(SUPER, "P"))  -- was: Pseudo window
-o.bind(combo(HYPER, "P"), "Pseudo window", hl.dsp.window.pseudo())
+bind(combo(HYPER, "P"), "Pseudo window", hl.dsp.window.pseudo())
 
 -- Resize the active window through size presets.
 -- HYPER+. steps up, HYPER+, steps down, wrapping around at the ends.
@@ -240,7 +251,7 @@ local resize_bindings = {
 }
 
 local function bind_resize(binding)
-  o.bind(combo(HYPER, binding.key), binding.description, function()
+  bind(combo(HYPER, binding.key), binding.description, function()
     resize_window_preset(binding.direction)
   end)
 end
@@ -250,10 +261,10 @@ for _, binding in ipairs(resize_bindings) do
 end
 
 -- Area screenshot: HYPER+S.
-o.bind(combo(HYPER, "S"), "Area screenshot", "omarchy-capture-screenshot")
+bind(combo(HYPER, "S"), "Area screenshot", "omarchy-capture-screenshot")
 
 -- Fullscreen screenshot: HYPER+SHIFT+S.
-o.bind(combo(HYPER_SHIFT, "S"), "Fullscreen screenshot", "omarchy-capture-screenshot fullscreen")
+bind(combo(HYPER_SHIFT, "S"), "Fullscreen screenshot", "omarchy-capture-screenshot fullscreen")
 
 -- Switch workspaces with HYPER + 1-10.
 -- Use Omarchy's per-monitor helpers, not raw ids: each monitor owns a block of
@@ -261,12 +272,12 @@ o.bind(combo(HYPER_SHIFT, "S"), "Fullscreen screenshot", "omarchy-capture-screen
 -- block get renumbered into the focused monitor's block on the next reconcile.
 for workspace = 1, 10 do
   local key = "code:" .. tostring(workspace + 9)
-  o.bind(combo(HYPER, key), "Switch to workspace " .. workspace, o.workspaces.focus(workspace))
-  o.bind(combo(HYPER_SHIFT, key), "Move window to workspace " .. workspace, o.workspaces.move_window(workspace))
+  bind(combo(HYPER, key), "Switch to workspace " .. workspace, o.workspaces.focus(workspace))
+  bind(combo(HYPER_SHIFT, key), "Move window to workspace " .. workspace, o.workspaces.move_window(workspace))
 end
 
 -- Previously visited workspace: HYPER+TAB.
-o.bind(combo(HYPER, "TAB"), "Former workspace", hl.dsp.focus({ workspace = "previous" }))
+bind(combo(HYPER, "TAB"), "Former workspace", hl.dsp.focus({ workspace = "previous" }))
 
 -- Move windows with HYPER + SHIFT + h/j/k/l.
 -- In the scrolling layout, left/right walk a window across columns: it joins
@@ -286,21 +297,21 @@ local function move_window(direction)
 end
 
 for _, binding in ipairs(directional_bindings) do
-  o.bind(combo(HYPER_SHIFT, binding.key), binding.move_description, function()
+  bind(combo(HYPER_SHIFT, binding.key), binding.move_description, function()
     move_window(binding.direction)
   end)
 end
 
 -- Window overview: HYPER+O.
 -- hyprview doesn't build on Hyprland 0.56.2 yet; binding is inert until then.
-o.bind(combo(HYPER, "O"), "Window overview", "hyprctl dispatch hyprview:toggle")
+bind(combo(HYPER, "O"), "Window overview", "hyprctl dispatch hyprview:toggle")
 
 -- Browser: HYPER+G.
 bind_hyper("G", "Browser", { launch = "omarchy launch browser" })
 
 -- 1Password: SUPER+SHIFT+1 (replaces moving a window to workspace 1).
 hl.unbind(combo(SUPER_SHIFT, "code:10"))
-o.bind(combo(SUPER_SHIFT, "code:10"), "1Password", { launch = "1password" })
+bind(combo(SUPER_SHIFT, "code:10"), "1Password", { launch = "1password" })
 o.window({ class = "^com\\.onepassword\\.OnePassword$" }, { float = true })
 
 -- macOS-style app shortcuts: SUPER + key forwards CTRL + key to the focused
@@ -339,8 +350,8 @@ for _, shortcut in ipairs(app_shortcuts) do
   local shift_description = shortcut.shift_description or ("Ctrl+Shift+" .. shortcut.key)
   hl.unbind(combo(SUPER, shortcut.key))
   hl.unbind(combo(SUPER_SHIFT, shortcut.key))
-  o.bind(combo(SUPER, shortcut.key), shortcut.description, send_ctrl(shortcut.key))
-  o.bind(combo(SUPER_SHIFT, shortcut.key), shift_description, send_ctrl(shortcut.key, true))
+  bind(combo(SUPER, shortcut.key), shortcut.description, send_ctrl(shortcut.key))
+  bind(combo(SUPER_SHIFT, shortcut.key), shift_description, send_ctrl(shortcut.key, true))
 end
 
 -- Universal copy/paste (restored from Omarchy defaults, lost with
@@ -371,56 +382,55 @@ local function universal_clipboard_shortcut(default_mods, default_key, terminal_
 end
 
 hl.unbind(combo(SUPER, "C"))
-o.bind(combo(SUPER, "C"), "Universal copy", universal_clipboard_shortcut("CTRL", "C", "CTRL SHIFT", "C"))
+bind(combo(SUPER, "C"), "Universal copy", universal_clipboard_shortcut("CTRL", "C", "CTRL SHIFT", "C"))
 hl.unbind(combo(SUPER, "V"))
-o.bind(combo(SUPER, "V"), "Universal paste", universal_clipboard_shortcut("CTRL", "V", "CTRL SHIFT", "V"))
+bind(combo(SUPER, "V"), "Universal paste", universal_clipboard_shortcut("CTRL", "V", "CTRL SHIFT", "V"))
 hl.unbind(combo(SUPER, "X"))
-o.bind(combo(SUPER, "X"), "Universal cut", send_ctrl("X"))
+bind(combo(SUPER, "X"), "Universal cut", send_ctrl("X"))
 
 -- Disable SUPER+SHIFT+SPACE (was: Toggle top bar).
 hl.unbind(combo(SUPER_SHIFT, "SPACE"))
 
 -- SUPER+S (was: Toggle scratchpad) is now the app "Save" shortcut above.
 
--- Dictation: HYPER+V hold-to-talk (release to transcribe).
-local dictation_key = combo(HYPER, "V")
-o.bind(dictation_key, "Start dictation (hold to talk)", "voxtype record start")
-o.bind(dictation_key, "Stop dictation (hold to talk)", "voxtype record stop", { release = true })
+-- Dictation: HYPER+V hold-to-talk. Superwhisper registers the key itself (its
+-- "hold" shortcut), so only free it from Omarchy here.
+hl.unbind(combo(HYPER, "V"))
 
 -- Clipboard manager: SUPER+SHIFT+V (same action as the default SUPER+CTRL+V).
-o.bind(combo(SUPER_SHIFT, "V"), "Clipboard manager", "omarchy-shell shell toggle omarchy.clipboard")
+bind(combo(SUPER_SHIFT, "V"), "Clipboard manager", "omarchy-shell shell toggle omarchy.clipboard")
 
 -- Hyprland exposes portal shortcuts through an explicit global dispatcher bind.
-o.bind("ALT + SPACE", "Nevermind", hl.dsp.global("com.pablopunk.nvm:2639D857989B655DE11234819A5B5CD9-Alt+Space"))
+bind("ALT + SPACE", "Nevermind", hl.dsp.global("com.pablopunk.nvm:2639D857989B655DE11234819A5B5CD9-Alt+Space"))
 
 -- Emojis
 hl.unbind(combo(SUPER_SHIFT, "E"))
-o.bind(combo(SUPER_SHIFT, "E"), "Emoji", { launch = "omarchy menu emoji" })
+bind(combo(SUPER_SHIFT, "E"), "Emoji", { launch = "omarchy menu emoji" })
 
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.
 -- Remove these lines to give the keys back to applications.
 if o.dictation_installed and o.dictation_installed() then
-  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end
 
 -- Media keys (restored from Omarchy defaults, lost with
 -- omarchy_default_bindings = false in hyprland.lua).
 -- Volume controls the speaker DSP sink via omarchy-audio-output-volume.
-o.bind("XF86AudioRaiseVolume", "Volume up", { audio = "raise" }, { locked = true, repeating = true })
-o.bind("XF86AudioLowerVolume", "Volume down", { audio = "lower" }, { locked = true, repeating = true })
-o.bind("XF86AudioMute", "Mute", { audio = "mute-toggle" }, { locked = true })
-o.bind("XF86AudioMicMute", "Mute microphone", "omarchy-audio-input-mute", { locked = true })
-o.bind("ALT + XF86AudioRaiseVolume", "Volume up precise", "omarchy-audio-output-volume +1", { locked = true, repeating = true })
-o.bind("ALT + XF86AudioLowerVolume", "Volume down precise", "omarchy-audio-output-volume -1", { locked = true, repeating = true })
-o.bind("SHIFT + XF86AudioMute", "Switch audio output", "omarchy-audio-output-switch", { locked = true })
+bind("XF86AudioRaiseVolume", "Volume up", { audio = "raise" }, { locked = true, repeating = true })
+bind("XF86AudioLowerVolume", "Volume down", { audio = "lower" }, { locked = true, repeating = true })
+bind("XF86AudioMute", "Mute", { audio = "mute-toggle" }, { locked = true })
+bind("XF86AudioMicMute", "Mute microphone", "omarchy-audio-input-mute", { locked = true })
+bind("ALT + XF86AudioRaiseVolume", "Volume up precise", "omarchy-audio-output-volume +1", { locked = true, repeating = true })
+bind("ALT + XF86AudioLowerVolume", "Volume down precise", "omarchy-audio-output-volume -1", { locked = true, repeating = true })
+bind("SHIFT + XF86AudioMute", "Switch audio output", "omarchy-audio-output-switch", { locked = true })
 -- Display brightness.
-o.bind("XF86MonBrightnessUp", "Brightness up", { brightness = "raise" }, { locked = true, repeating = true })
-o.bind("XF86MonBrightnessDown", "Brightness down", { brightness = "lower" }, { locked = true, repeating = true })
+bind("XF86MonBrightnessUp", "Brightness up", { brightness = "raise" }, { locked = true, repeating = true })
+bind("XF86MonBrightnessDown", "Brightness down", { brightness = "lower" }, { locked = true, repeating = true })
 -- MacBook Air has no keyboard-backlight keys: CTRL + display-brightness keys
 -- drive the keyboard backlight instead (matches Omarchy defaults).
-o.bind("CTRL + XF86MonBrightnessDown", "Keyboard brightness down", "omarchy-brightness-keyboard down", { locked = true, repeating = true })
-o.bind("CTRL + XF86MonBrightnessUp", "Keyboard brightness up", "omarchy-brightness-keyboard up", { locked = true, repeating = true })
-o.bind("XF86KbdBrightnessUp", "Keyboard brightness up", "omarchy-brightness-keyboard up", { locked = true, repeating = true })
-o.bind("XF86KbdBrightnessDown", "Keyboard brightness down", "omarchy-brightness-keyboard down", { locked = true, repeating = true })
-o.bind("XF86KbdLightOnOff", "Keyboard backlight cycle", "omarchy-brightness-keyboard cycle", { locked = true })
+bind("CTRL + XF86MonBrightnessDown", "Keyboard brightness down", "omarchy-brightness-keyboard down", { locked = true, repeating = true })
+bind("CTRL + XF86MonBrightnessUp", "Keyboard brightness up", "omarchy-brightness-keyboard up", { locked = true, repeating = true })
+bind("XF86KbdBrightnessUp", "Keyboard brightness up", "omarchy-brightness-keyboard up", { locked = true, repeating = true })
+bind("XF86KbdBrightnessDown", "Keyboard brightness down", "omarchy-brightness-keyboard down", { locked = true, repeating = true })
+bind("XF86KbdLightOnOff", "Keyboard backlight cycle", "omarchy-brightness-keyboard cycle", { locked = true })

@@ -6,6 +6,135 @@
                 "parameters": { "basic.to_if_held_down_threshold_milliseconds": 150 },
                 "rules": [
                     {
+                        "description": "Left Alt stays Option when Cmd/Ctrl already held",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "product_id": 20550,
+                                                "vendor_id": 12815
+                                            },
+                                            {
+                                                "product_id": 592,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_unless"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "left_option",
+                                    "modifiers": { "mandatory": ["left_command", "shift"] }
+                                },
+                                "to": [{ "key_code": "left_option", "modifiers": ["left_command", "left_shift"] }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "left_option",
+                                    "modifiers": { "mandatory": ["left_command"] }
+                                },
+                                "to": [{ "key_code": "left_option", "modifiers": ["left_command"] }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "product_id": 20550,
+                                                "vendor_id": 12815
+                                            },
+                                            {
+                                                "product_id": 592,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_unless"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "left_option",
+                                    "modifiers": { "mandatory": ["left_control", "shift"] }
+                                },
+                                "to": [{ "key_code": "left_option", "modifiers": ["left_control", "left_shift"] }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "left_option",
+                                    "modifiers": { "mandatory": ["left_control"] }
+                                },
+                                "to": [{ "key_code": "left_option", "modifiers": ["left_control"] }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "product_id": 20550,
+                                                "vendor_id": 12815
+                                            },
+                                            {
+                                                "product_id": 592,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "left_command",
+                                    "modifiers": { "mandatory": ["left_option", "shift"] }
+                                },
+                                "to": [{ "key_code": "left_command", "modifiers": ["left_option", "left_shift"] }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "left_command",
+                                    "modifiers": { "mandatory": ["left_option"] }
+                                },
+                                "to": [{ "key_code": "left_command", "modifiers": ["left_option"] }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {
+                                                "product_id": 20550,
+                                                "vendor_id": 12815
+                                            },
+                                            {
+                                                "product_id": 592,
+                                                "vendor_id": 1452
+                                            }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "left_command",
+                                    "modifiers": { "mandatory": ["left_control", "shift"] }
+                                },
+                                "to": [{ "key_code": "left_command", "modifiers": ["left_control", "left_shift"] }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "left_command",
+                                    "modifiers": { "mandatory": ["left_control"] }
+                                },
+                                "to": [{ "key_code": "left_command", "modifiers": ["left_control"] }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "Left Alt (physical) to Hyper (⌃⌥⌘)",
                         "manipulators": [
                             {
@@ -26,7 +155,7 @@
                                 ],
                                 "from": {
                                     "key_code": "left_option",
-                                    "modifiers": { "optional": ["any"] }
+                                    "modifiers": { "optional": ["shift"] }
                                 },
                                 "to": [
                                     {
@@ -54,7 +183,7 @@
                                 ],
                                 "from": {
                                     "key_code": "left_command",
-                                    "modifiers": { "optional": ["any"] }
+                                    "modifiers": { "optional": ["shift"] }
                                 },
                                 "to": [
                                     {

@@ -130,6 +130,12 @@
     "posthog": {
       "enabled": true,
       "url": "https://mcp.posthog.com/mcp"
+    },
+    "solidcraft": {
+      "args": [
+        "mcp"
+      ],
+      "command": "/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli"
     }
   }
 }

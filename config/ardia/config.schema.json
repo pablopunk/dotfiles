@@ -96,6 +96,10 @@
           ],
           "default": "bottom"
         },
+        "showTabMenuButton": {
+          "type": "boolean",
+          "default": true
+        },
         "appLinksFirst": {
           "type": "boolean",
           "default": false
@@ -111,6 +115,32 @@
         "warnBeforeClosingLastTab": {
           "type": "boolean",
           "default": true
+        },
+        "afterClosingTab": {
+          "type": "string",
+          "enum": [
+            "previouslyActive",
+            "tabAbove",
+            "tabBelow"
+          ],
+          "default": "previouslyActive"
+        },
+        "tabSwitcherOrder": {
+          "type": "string",
+          "enum": [
+            "recent",
+            "inOrder"
+          ],
+          "default": "recent"
+        },
+        "tabSwitcherView": {
+          "type": "string",
+          "enum": [
+            "thumbnails",
+            "compactList",
+            "none"
+          ],
+          "default": "thumbnails"
         },
         "keepTopAppsRunning": {
           "type": "boolean",
@@ -132,13 +162,17 @@
           "type": "boolean",
           "default": true
         },
+        "swipeBetweenTabs": {
+          "type": "boolean",
+          "default": true
+        },
         "extendWebsiteColor": {
           "type": "boolean",
           "default": true
         },
         "cmdClickCreatesTabGroup": {
           "type": "boolean",
-          "default": true
+          "default": false
         },
         "optShiftClickOpensInGroup": {
           "type": "boolean",
@@ -372,6 +406,15 @@
           ],
           "default": "glass"
         },
+        "windowButtons": {
+          "type": "string",
+          "enum": [
+            "native",
+            "trafficLights",
+            "hidden"
+          ],
+          "default": "native"
+        },
         "glassTintWithTheme": {
           "type": "boolean",
           "default": false
@@ -415,6 +458,10 @@
             "maximum"
           ],
           "default": "balanced"
+        },
+        "busyTabWarnings": {
+          "type": "boolean",
+          "default": true
         },
         "loadProfilesWhenOpened": {
           "type": "boolean",
@@ -510,6 +557,14 @@
           "type": "boolean",
           "default": false
         },
+        "minimalismPinnedIcons": {
+          "type": "string",
+          "enum": [
+            "letters",
+            "logos"
+          ],
+          "default": "letters"
+        },
         "pageFrame": {
           "type": "integer",
           "minimum": 0,
@@ -551,7 +606,7 @@
         },
         "shortcuts": {
           "type": "object",
-          "description": "Command id to shortcut. One shortcut: modifiers cmd, opt (option, alt), ctrl (control), shift or fn joined by +, then one key (a character, f1–f20, space, tab, return, escape, delete, up, down, left, right, home, end, pageup, pagedown), as in \"cmd+shift+t\"; or in glyphs, as in \"⇧⌘T\". \"\" unbinds the command. A command left out keeps what it has.",
+          "description": "Command id to shortcut, or switchProfile:<profile id> and newLittleArdia:<profile id> with the id from profiles.list. One shortcut: modifiers cmd, opt (option, alt), ctrl (control), shift or fn joined by +, then one key (a character, f1–f20, space, tab, return, escape, delete, up, down, left, right, home, end, pageup, pagedown), as in \"cmd+shift+t\"; or in glyphs, as in \"⇧⌘T\". \"\" unbinds the command. A command left out keeps what it has.",
           "properties": {
             "newTab": {
               "type": "string",
@@ -600,6 +655,10 @@
             "closeAllTabs": {
               "type": "string",
               "description": "Close All Tabs (default ⇧⌘K)"
+            },
+            "closeDuplicateTabs": {
+              "type": "string",
+              "description": "Close Duplicate Tabs (no default)"
             },
             "print": {
               "type": "string",
@@ -661,6 +720,22 @@
               "type": "string",
               "description": "Show Tabs in Sidebar (default ⇧⌘S)"
             },
+            "setTabLayout": {
+              "type": "string",
+              "description": "setTabLayout (no default)"
+            },
+            "setTabLayout:sidebarLeft": {
+              "type": "string",
+              "description": "Sidebar on Left (no default)"
+            },
+            "setTabLayout:sidebarRight": {
+              "type": "string",
+              "description": "Sidebar on Right (no default)"
+            },
+            "setTabLayout:top": {
+              "type": "string",
+              "description": "Top Tab Bar (no default)"
+            },
             "toggleSidebarSide": {
               "type": "string",
               "description": "Sidebar on Right (no default)"
@@ -669,9 +744,21 @@
               "type": "string",
               "description": "Auto-Hide Tabs (default ⌘S, ⇧⌘L, ⇧⌘F)"
             },
+            "toggleCompactToolbar": {
+              "type": "string",
+              "description": "Compact Toolbar (no default)"
+            },
+            "togglePinnedFold": {
+              "type": "string",
+              "description": "Collapse Pinned Tabs (no default)"
+            },
             "openSplitPane": {
               "type": "string",
               "description": "Open Split Pane (default ⌃⇧=, ⌃+)"
+            },
+            "openSplitPaneBelow": {
+              "type": "string",
+              "description": "Open Split Pane Below (default ⌃⇧-, ⌃_)"
             },
             "useSelectionForFind": {
               "type": "string",
@@ -692,6 +779,22 @@
             "focusPreviousPane": {
               "type": "string",
               "description": "Focus Previous Split Pane (default ⌃⇧[, ⌃{)"
+            },
+            "moveSplitPaneLeft": {
+              "type": "string",
+              "description": "Move Split Pane Left (default ⌃⌥←)"
+            },
+            "moveSplitPaneRight": {
+              "type": "string",
+              "description": "Move Split Pane Right (default ⌃⌥→)"
+            },
+            "moveSplitPaneUp": {
+              "type": "string",
+              "description": "Move Split Pane Up (default ⌃⌥↑)"
+            },
+            "moveSplitPaneDown": {
+              "type": "string",
+              "description": "Move Split Pane Down (default ⌃⌥↓)"
             },
             "toggleFullUrl": {
               "type": "string",
@@ -755,11 +858,11 @@
             },
             "nextTab": {
               "type": "string",
-              "description": "Next Tab (default ⇧⌘], ⌘}, ⌃⇥, ⌃⇟, ⌥⌘↓)"
+              "description": "Next Tab (default ⇧⌘], ⌘}, ⌃⇟, ⌥⌘↓)"
             },
             "previousTab": {
               "type": "string",
-              "description": "Previous Tab (default ⇧⌘[, ⌘{, ⌃⇧⇥, ⌃⇞, ⌥⌘↑)"
+              "description": "Previous Tab (default ⇧⌘[, ⌘{, ⌃⇞, ⌥⌘↑)"
             },
             "selectTab": {
               "type": "string",
@@ -949,6 +1052,18 @@
               "type": "string",
               "description": "Tidy Pins (no default)"
             },
+            "sortTabs": {
+              "type": "string",
+              "description": "sortTabs (no default)"
+            },
+            "sortTabs:site": {
+              "type": "string",
+              "description": "Sort Tabs by Site (no default)"
+            },
+            "sortTabs:title": {
+              "type": "string",
+              "description": "Sort Tabs by Title (no default)"
+            },
             "searchTabs": {
               "type": "string",
               "description": "Search Tabs… (default ⇧⌘A)"
@@ -971,11 +1086,11 @@
             },
             "tabSwitcher:forward": {
               "type": "string",
-              "description": "Tab Switcher (forward) (no default)"
+              "description": "Tab Switcher (forward) (default ⌃⇥)"
             },
             "tabSwitcher:backward": {
               "type": "string",
-              "description": "Tab Switcher (backward) (no default)"
+              "description": "Tab Switcher (backward) (default ⌃⇧⇥)"
             },
             "share": {
               "type": "string",
@@ -1234,7 +1349,206 @@
               "description": "std:toggleKeepOnTop: (no default)"
             }
           },
-          "additionalProperties": false,
+          "propertyNames": {
+            "anyOf": [
+              {
+                "enum": [
+                  "newTab",
+                  "newWindow",
+                  "newIncognitoWindow",
+                  "newLittleArdia",
+                  "toggleOpenLinksInLittleArdia",
+                  "reopenClosedTab",
+                  "reopenClosedWindow",
+                  "restoreClosed",
+                  "clearRecentlyClosed",
+                  "focusCommandBar",
+                  "closeTab",
+                  "closeAllTabs",
+                  "closeDuplicateTabs",
+                  "print",
+                  "copyUrl",
+                  "copyUrlAsMarkdown",
+                  "findInPage",
+                  "findNext",
+                  "findPrevious",
+                  "hideElement",
+                  "showHiddenElements",
+                  "setAppearance",
+                  "setAppearance:auto",
+                  "setAppearance:light",
+                  "setAppearance:dark",
+                  "reload",
+                  "forceReload",
+                  "toggleTabLayout",
+                  "setTabLayout",
+                  "setTabLayout:sidebarLeft",
+                  "setTabLayout:sidebarRight",
+                  "setTabLayout:top",
+                  "toggleSidebarSide",
+                  "toggleSidebar",
+                  "toggleCompactToolbar",
+                  "togglePinnedFold",
+                  "openSplitPane",
+                  "openSplitPaneBelow",
+                  "useSelectionForFind",
+                  "findAndReplace",
+                  "jumpToSelection",
+                  "focusNextPane",
+                  "focusPreviousPane",
+                  "moveSplitPaneLeft",
+                  "moveSplitPaneRight",
+                  "moveSplitPaneUp",
+                  "moveSplitPaneDown",
+                  "toggleFullUrl",
+                  "toggleJavaScriptFromAppleEvents",
+                  "toggleAddressBar",
+                  "toggleMinimalism",
+                  "cast",
+                  "zoomReset",
+                  "zoomIn",
+                  "zoomOut",
+                  "devTools",
+                  "toggleDevTools",
+                  "javaScriptConsole",
+                  "inspectElements",
+                  "viewSource",
+                  "back",
+                  "forward",
+                  "nextTab",
+                  "previousTab",
+                  "selectTab",
+                  "selectTab:1",
+                  "selectTab:2",
+                  "selectTab:3",
+                  "selectTab:4",
+                  "selectTab:5",
+                  "selectTab:6",
+                  "selectTab:7",
+                  "selectTab:8",
+                  "selectLastTab",
+                  "togglePin",
+                  "togglePin:tile",
+                  "togglePin:row",
+                  "togglePinnedRow",
+                  "duplicateTab",
+                  "moveTabToProfile",
+                  "moveTabToWindow",
+                  "bookmarkPage",
+                  "addBookmarkToFolder",
+                  "openBookmark",
+                  "addFolderToSidebar",
+                  "restoreArcFolders",
+                  "toggleMute",
+                  "togglePageEngine",
+                  "toggleReader",
+                  "downloads",
+                  "mergeAllWindows",
+                  "switchProfile",
+                  "nextProfile",
+                  "previousProfile",
+                  "newProfile",
+                  "openSettings",
+                  "importBrowserData",
+                  "showHistory",
+                  "clearBrowsingData",
+                  "manageBookmarks",
+                  "exportBookmarks",
+                  "bookmarkAllTabs",
+                  "setBookmarksBar",
+                  "setBookmarksBar:always",
+                  "setBookmarksBar:newTab",
+                  "setBookmarksBar:never",
+                  "toggleBookmarksBar",
+                  "newTabInGroup",
+                  "newGroupWithTabs",
+                  "cleanUpTabs",
+                  "tidyPins",
+                  "sortTabs",
+                  "sortTabs:site",
+                  "sortTabs:title",
+                  "searchTabs",
+                  "renameTab",
+                  "changeTabIcon",
+                  "returnToPinnedUrl",
+                  "tabSwitcher",
+                  "tabSwitcher:forward",
+                  "tabSwitcher:backward",
+                  "share",
+                  "reportProblem",
+                  "keyboardShortcuts",
+                  "copyDiagnostics",
+                  "copyLastFreeze",
+                  "toolTour",
+                  "videoTour",
+                  "releaseNotes",
+                  "showOnboarding",
+                  "taskManager",
+                  "openExtension",
+                  "addExtension",
+                  "manageExtensions",
+                  "pinExtensions",
+                  "autofill",
+                  "autofill:contact",
+                  "autofill:passwords",
+                  "autofill:creditCard",
+                  "openFile",
+                  "savePage",
+                  "emailPageLocation",
+                  "printWithSystemDialog",
+                  "stop",
+                  "caretBrowsing",
+                  "moveTabDown",
+                  "moveTabUp",
+                  "closeTabGroup",
+                  "openProfileMenu",
+                  "std:quit:",
+                  "std:hide:",
+                  "std:hideOtherApplications:",
+                  "std:unhideAllApplications:",
+                  "std:closeWindow:",
+                  "std:undo:",
+                  "std:redo:",
+                  "std:cut:",
+                  "std:copy:",
+                  "std:paste:",
+                  "std:pasteAndMatchStyle:",
+                  "std:delete:",
+                  "std:selectAll:",
+                  "std:showGuessPanel:",
+                  "std:checkSpelling:",
+                  "std:toggleContinuousSpellChecking:",
+                  "std:toggleGrammarChecking:",
+                  "std:toggleAutomaticSpellingCorrection:",
+                  "std:orderFrontSubstitutionsPanel:",
+                  "std:toggleSmartInsertDelete:",
+                  "std:toggleAutomaticQuoteSubstitution:",
+                  "std:toggleAutomaticDashSubstitution:",
+                  "std:toggleAutomaticLinkDetection:",
+                  "std:toggleAutomaticDataDetection:",
+                  "std:toggleAutomaticTextReplacement:",
+                  "std:uppercaseWord:",
+                  "std:lowercaseWord:",
+                  "std:capitalizeWord:",
+                  "std:startSpeaking:",
+                  "std:stopSpeaking:",
+                  "std:toggleFullScreen:",
+                  "std:performMiniaturize:",
+                  "std:miniaturizeAll:",
+                  "std:performZoom:",
+                  "std:arrangeWindowsInFront:",
+                  "std:toggleKeepOnTop:"
+                ]
+              },
+              {
+                "pattern": "^(?:switchProfile|newLittleArdia):[A-Za-z0-9_-]{1,64}$"
+              }
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "description": "A profile's own shortcut: switchProfile:<profile id> or newLittleArdia:<profile id>"
+          },
           "default": {}
         },
         "mouseShortcuts": {
@@ -1361,6 +1675,7 @@
               "focusCommandBar",
               "closeTab",
               "closeAllTabs",
+              "closeDuplicateTabs",
               "copyUrl",
               "copyUrlAsMarkdown",
               "findInPage",
@@ -1374,14 +1689,25 @@
               "reload",
               "forceReload",
               "toggleTabLayout",
+              "setTabLayout",
+              "setTabLayout:sidebarLeft",
+              "setTabLayout:sidebarRight",
+              "setTabLayout:top",
               "toggleSidebarSide",
               "toggleSidebar",
+              "toggleCompactToolbar",
+              "togglePinnedFold",
               "openSplitPane",
+              "openSplitPaneBelow",
               "useSelectionForFind",
               "findAndReplace",
               "jumpToSelection",
               "focusNextPane",
               "focusPreviousPane",
+              "moveSplitPaneLeft",
+              "moveSplitPaneRight",
+              "moveSplitPaneUp",
+              "moveSplitPaneDown",
               "toggleFullUrl",
               "toggleAddressBar",
               "toggleMinimalism",
@@ -1431,6 +1757,9 @@
               "newGroupWithTabs",
               "cleanUpTabs",
               "tidyPins",
+              "sortTabs",
+              "sortTabs:site",
+              "sortTabs:title",
               "searchTabs",
               "returnToPinnedUrl",
               "keyboardShortcuts",

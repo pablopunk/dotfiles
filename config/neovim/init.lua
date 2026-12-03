@@ -593,8 +593,8 @@ local function pi_nvim()
   add("pablopunk/pi.nvim")
   -- add({ source = "~/src/pi.nvim" })
   require("pi").setup({
-    provider = "opencode",
-    model = "gemini-3-flash",
+    provider = "openrouter",
+    model = "deepseek/deepseek-v4.1-flash-1017",
     thinking = "off",
     skills = false,
     extensions = false,

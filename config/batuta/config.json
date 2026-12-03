@@ -13,8 +13,78 @@
   "directionKeys" : "hjkl",
   "externalScreensHaveOwnTiling" : true,
   "externalTiling" : {
+    "customLayouts" : {
+      "1" : [
+        {
+          "height" : 0.9,
+          "width" : 0.9,
+          "x" : 0.05,
+          "y" : 0.05
+        }
+      ],
+      "2" : [
+        {
+          "height" : 0.8556231003039514,
+          "width" : 0.71875,
+          "x" : 0,
+          "y" : 0
+        },
+        {
+          "height" : 0.8449848024316109,
+          "width" : 0.7208614864864865,
+          "x" : 0.2791385135135135,
+          "y" : 0.1550151975683891
+        }
+      ],
+      "3" : [
+        {
+          "height" : 0.8153495440729484,
+          "width" : 0.7284991568296796,
+          "x" : 0,
+          "y" : 0
+        },
+        {
+          "height" : 0.8206686930091185,
+          "width" : 0.7069983136593592,
+          "x" : 0.29300168634064083,
+          "y" : 0.07500000000000001
+        },
+        {
+          "height" : 0.7621580547112462,
+          "width" : 0.7078414839797639,
+          "x" : 0.11256323777403035,
+          "y" : 0.20972644376899696
+        }
+      ],
+      "4" : [
+        {
+          "height" : 0.60790273556231,
+          "width" : 0.5641891891891891,
+          "x" : 0.010135135135135136,
+          "y" : 0
+        },
+        {
+          "height" : 0.6565349544072948,
+          "width" : 0.5633445945945946,
+          "x" : 0.05363175675675676,
+          "y" : 0.3183890577507599
+        },
+        {
+          "height" : 0.6193009118541033,
+          "width" : 0.5434966216216216,
+          "x" : 0.4404560810810811,
+          "y" : 0.023556231003039513
+        },
+        {
+          "height" : 0.6306990881458967,
+          "width" : 0.5291385135135135,
+          "x" : 0.46790540540540543,
+          "y" : 0.3693009118541033
+        }
+      ]
+    },
     "leaveRoomForStageManager" : true,
-    "mode" : "messy",
+    "mode" : "custom",
     "rememberAppSizes" : false
   },
   "highlightFocusedWindow" : true,
@@ -45,10 +115,20 @@
   ],
   "moveModifier" : "shift",
   "openStageOn" : "release",
+  "previousStageShortcut" : {
+    "keyCode" : 48,
+    "keyLabel" : "⇥",
+    "modifiers" : [
+      "control",
+      "option",
+      "command"
+    ]
+  },
+  "previousStageShortcutIsCleared" : false,
   "showMenuBarIcon" : true,
   "tileWhenSwitchingStages" : true,
   "tiling" : {
-    "leaveRoomForStageManager" : true,
+    "leaveRoomForStageManager" : false,
     "mode" : "even",
     "rememberAppSizes" : false
   }

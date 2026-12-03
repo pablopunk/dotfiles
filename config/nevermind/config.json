@@ -132,6 +132,9 @@
     ],
     "extension-root:nevermind.apps:app:/Applications/Notion Calendar.app": [
       "cron"
+    ],
+    "extension-root:nevermind.apps:app:/Applications/Spark Desktop.app": [
+      "mail"
     ]
   }
 }

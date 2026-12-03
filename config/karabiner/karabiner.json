@@ -6,18 +6,18 @@
                 "parameters": { "basic.to_if_held_down_threshold_milliseconds": 150 },
                 "rules": [
                     {
-                        "description": "Right Command to Hyper (⌃⌥⌘)",
+                        "description": "Left Option to Hyper (⌃⌥⌘)",
                         "enabled": true,
                         "manipulators": [
                             {
                                 "from": {
-                                    "key_code": "right_command",
+                                    "key_code": "left_option",
                                     "modifiers": { "optional": ["any"] }
                                 },
                                 "to": [
                                     {
-                                        "key_code": "right_command",
-                                        "modifiers": ["left_control", "left_option"]
+                                        "key_code": "left_option",
+                                        "modifiers": ["left_control", "left_command"]
                                     }
                                 ],
                                 "type": "basic"

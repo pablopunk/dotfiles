@@ -154,6 +154,7 @@ os = ["mac"]
 check = "test -d /Applications/Karabiner-Elements.app"
 install.brew = "brew install karabiner-elements"
 uninstall.brew = "brew uninstall karabiner-elements"
+link."config/karabiner/karabiner.json" = "~/.config/karabiner/karabiner.json"
 
 [kanata]
 check = "kanata --version"

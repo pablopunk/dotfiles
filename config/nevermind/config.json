@@ -5,7 +5,7 @@
     "hyperKey": "Command+Control+Alt",
     "errorReporting": true,
     "updateChannel": "dev",
-    "menuBarIconStyle": "gold-outline"
+    "menuBarIconStyle": "gold-dot-bolt"
   },
   "shortcuts": {
     "extension-root:nevermind.apps:app:/Applications/Ardia.app": "Command+Control+Alt+A",
@@ -123,6 +123,9 @@
       },
       "user.weather-menubar": {
         "capabilities": "network"
+      },
+      "user.t3-thread": {
+        "capabilities": "ai,desktop.apps,desktop.selection,network,system"
       }
     }
   },

@@ -41,7 +41,3 @@ hl.config({
 -- 4-finger horizontal swipe: switch workspaces (macOS-style spaces swipe).
 hl.gesture({ fingers = 4, direction = "horizontal", action = "workspace" })
 
--- 3-finger left/right swipe: move focus between windows (handy on scrolling layout).
--- Inverted, macOS-style: swipe left moves focus right, and vice versa.
-hl.gesture({ fingers = 3, direction = "left", action = function() hl.dispatch(hl.dsp.focus({ direction = "r" })) end })
-hl.gesture({ fingers = 3, direction = "right", action = function() hl.dispatch(hl.dsp.focus({ direction = "l" })) end })

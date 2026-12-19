@@ -453,9 +453,6 @@ hl.unbind(combo(HYPER, "V"))
 -- Clipboard manager: SUPER+SHIFT+V (same action as the default SUPER+CTRL+V).
 bind(combo(SUPER_SHIFT, "V"), "Clipboard manager", "omarchy-shell shell toggle omarchy.clipboard")
 
--- Nevermind: run its palette action directly (starts the app if needed).
-bind("ALT + SPACE", "Nevermind", "/home/pol/.local/bin/nevermind run palette-toggle")
-
 -- Emojis
 hl.unbind(combo(SUPER_SHIFT, "E"))
 bind(combo(SUPER_SHIFT, "E"), "Emoji", { launch = "omarchy menu emoji" })

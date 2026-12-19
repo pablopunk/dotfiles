@@ -296,9 +296,62 @@ local function move_window(direction)
   end
 end
 
+-- On the workspace-hopping axis (see hops_workspaces) a window reorders within
+-- its column first, and moves to the adjacent workspace from the column's edge.
+
+-- Whether another tiled window on the same workspace lies that way, in line
+-- with this one.
+local function has_neighbor(win, direction)
+  local x, y = center_of(win)
+  if not x then return false end
+  local horizontal = direction == "l" or direction == "r"
+  local sign = (direction == "r" or direction == "d") and 1 or -1
+
+  for _, other in ipairs(hl.get_windows()) do
+    local ox, oy = center_of(other)
+    if ox and other.address ~= win.address and not other.floating
+      and other.workspace and other.workspace.id == win.workspace.id
+    then
+      local ahead, offset, span
+      if horizontal then
+        ahead, offset, span = (ox - x) * sign, oy - y, (win.size.y + other.size.y) / 2
+      else
+        ahead, offset, span = (oy - y) * sign, ox - x, (win.size.x + other.size.x) / 2
+      end
+      if ahead > 1 and math.abs(offset) < span then return true end
+    end
+  end
+  return false
+end
+
+-- Takes the window along to the previous/next of this monitor's ten
+-- workspaces, empty ones included. Stops at the first and last.
+local function move_to_adjacent_workspace(win, step)
+  local id = win.workspace.id
+  if id < 1 then return end -- special workspace (scratchpad)
+  local slot = (id - 1) % 10 + 1
+  local target = slot + step
+  if target < 1 or target > 10 then return end
+  o.workspaces.move_window(target)()
+end
+
 for _, binding in ipairs(directional_bindings) do
-  bind(combo(HYPER_SHIFT, binding.key), binding.move_description, function()
-    move_window(binding.direction)
+  local direction = binding.direction
+  local description = binding.move_description
+  if hops_workspaces(direction) then
+    local hop_word = (direction == "l" or direction == "u") and "previous workspace" or "next workspace"
+    description = description .. ", or to " .. hop_word
+  end
+
+  bind(combo(HYPER_SHIFT, binding.key), description, function()
+    local win = hl.get_active_window()
+    if hops_workspaces(direction) and win and win.workspace
+      and (win.floating or not has_neighbor(win, direction))
+    then
+      move_to_adjacent_workspace(win, (direction == "l" or direction == "u") and -1 or 1)
+    else
+      move_window(direction)
+    end
   end)
 end
 

@@ -400,8 +400,8 @@ hl.unbind(combo(HYPER, "V"))
 -- Clipboard manager: SUPER+SHIFT+V (same action as the default SUPER+CTRL+V).
 bind(combo(SUPER_SHIFT, "V"), "Clipboard manager", "omarchy-shell shell toggle omarchy.clipboard")
 
--- Hyprland exposes portal shortcuts through an explicit global dispatcher bind.
-bind("ALT + SPACE", "Nevermind", hl.dsp.global("com.pablopunk.nvm:2639D857989B655DE11234819A5B5CD9-Alt+Space"))
+-- Nevermind: run its palette action directly (starts the app if needed).
+bind("ALT + SPACE", "Nevermind", "/home/pol/.local/bin/nevermind run palette-toggle")
 
 -- Emojis
 hl.unbind(combo(SUPER_SHIFT, "E"))

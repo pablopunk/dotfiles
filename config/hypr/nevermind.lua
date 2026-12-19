@@ -2,10 +2,8 @@
 -- Hyprland 0.56.2, lua format.
 
 -- >>> shortcuts
-hl.bind("SUPER + CTRL + ALT + Y", hl.dsp.exec_cmd("/home/pol/.local/nevermind-next.app/nevermind-next run extension:nevermind.floating-notes:toggle-floating-notes"))
-hl.bind("SUPER + space", hl.dsp.exec_cmd("/home/pol/.local/nevermind-next.app/nevermind-next run palette-toggle"))
 -- <<< shortcuts
 
 -- >>> appearance
-hl.window_rule({ name = "nevermind-undecorated", match = { class = "(nevermind-next)" }, border_size = 0, rounding = 0, no_shadow = true, no_blur = true, decorate = false })
+hl.window_rule({ name = "nevermind-undecorated", match = { class = "(nevermind)" }, border_size = 0 })
 -- <<< appearance

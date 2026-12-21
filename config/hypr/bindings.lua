@@ -219,6 +219,31 @@ local function next_preset_index(current, direction)
   return #RESIZE_PRESETS
 end
 
+-- Resize toward an absolute size. Dwindle moves the split the same way for
+-- both sides of it, so the right/bottom window goes the opposite way (and gets
+-- stuck small). If an axis got no closer to its target, push it the other way.
+local function resize_window_to(win, width, height)
+  local selector = "address:" .. win.address
+  local old_x, old_y = win.size.x, win.size.y
+  hl.dispatch(hl.dsp.window.resize({ x = width, y = height, relative = false, window = selector }))
+
+  local new = hl.get_window(selector)
+  if not new or new.floating then
+    return
+  end
+
+  local function correction(old, now, target)
+    local missed = math.abs(now - target) > 2 and math.abs(now - target) >= math.abs(old - target)
+    return missed and math.floor(now - target + 0.5) or 0
+  end
+
+  local x = correction(old_x, new.size.x, width)
+  local y = correction(old_y, new.size.y, height)
+  if x ~= 0 or y ~= 0 then
+    hl.dispatch(hl.dsp.window.resize({ x = x, y = y, relative = true, window = selector }))
+  end
+end
+
 local function resize_window_preset(direction)
   local win = hl.get_active_window()
   local monitor = hl.get_active_monitor()
@@ -239,11 +264,11 @@ local function resize_window_preset(direction)
   local monitor_width = monitor.width / monitor.scale
   local monitor_height = monitor.height / monitor.scale
   local preset = RESIZE_PRESETS[next_preset_index(win.size.x / monitor_width, direction)]
-  hl.dispatch(hl.dsp.window.resize({
-    x = math.floor(monitor_width * preset + 0.5),
-    y = math.floor(monitor_height * preset + 0.5),
-    relative = false,
-  }))
+  resize_window_to(
+    win,
+    math.floor(monitor_width * preset + 0.5),
+    math.floor(monitor_height * preset + 0.5)
+  )
 end
 
 local resize_bindings = {

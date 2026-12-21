@@ -344,6 +344,8 @@ link."config/omarchy/extensions/omarchy-menu.jsonc" = "~/.config/omarchy/extensi
 link."config/omarchy/hooks/theme-set.d/nvim-theme.hook" = "~/.config/omarchy/hooks/theme-set.d/nvim-theme.hook"
 link."config/omarchy/themes" = "~/.config/omarchy/themes"
 link."config/omarchy/shell.json" = "~/.config/omarchy/shell.json"
+# Ardia reads ~/.config/ardia/config on Linux (the parent also holds the profile)
+link."config/omarchy/ardia" = "~/.config/ardia/config"
 
 [agent-browser]
 check = "agent-browser"
@@ -356,7 +358,7 @@ link."config/nevermind" = "~/.config/nevermind"
 
 [ardia]
 os = ["mac"]
-link."config/ardia" = "~/.config/ardia"
+link."config/omarchy/ardia" = "~/.config/ardia"
 
 [batuta]
 os = ["mac"]

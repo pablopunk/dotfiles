@@ -488,6 +488,9 @@ hl.unbind(combo(HYPER, "V"))
 -- Clipboard manager: SUPER+SHIFT+V (same action as the default SUPER+CTRL+V).
 bind(combo(SUPER_SHIFT, "V"), "Clipboard manager", "omarchy-shell shell toggle omarchy.clipboard")
 
+-- Keybindings menu: SUPER+CTRL+K toggles it (replaces the default Herdr keybindings).
+bind("SUPER + CTRL + K", "Keybindings", { menu = "learn.keybindings" })
+
 -- Emojis
 hl.unbind(combo(SUPER_SHIFT, "E"))
 bind(combo(SUPER_SHIFT, "E"), "Emoji", { launch = "omarchy menu emoji" })

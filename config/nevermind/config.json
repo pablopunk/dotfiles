@@ -1,7 +1,7 @@
 {
   "version": 1,
   "settings": {
-    "paletteHotkey": "Command+Control+Alt+Space",
+    "paletteHotkey": "Alt+Space",
     "hyperKey": "Command+Control+Alt",
     "errorReporting": true,
     "updateChannel": "dev",

@@ -8,15 +8,16 @@
 # socket handoff (~90ms). Run at login from hypr/autostart.lua.
 
 parked="special:ardia-parked"
-class="dev.ardia.browser"
+# Ardia 0.2.53+ uses "ardia" as its window class; older builds used dev.ardia.browser.
+class_re="^(ardia|dev\.ardia\.browser)$"
 
 ardia_windows() {
-  hyprctl clients -j | jq -r --arg c "$class" '.[] | select(.class == $c) | .address'
+  hyprctl clients -j | jq -r --arg c "$class_re" '.[] | select(.class | test($c)) | .address'
 }
 
 # Already parked: nothing to do.
-if hyprctl clients -j | jq -e --arg c "$class" --arg w "$parked" \
-  'any(.[]; .class == $c and .workspace.name == $w)' >/dev/null; then
+if hyprctl clients -j | jq -e --arg c "$class_re" --arg w "$parked" \
+  'any(.[]; (.class | test($c)) and .workspace.name == $w)' >/dev/null; then
   exit 0
 fi
 

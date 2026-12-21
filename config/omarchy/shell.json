@@ -1,39 +1,20 @@
 {
-  "version": 1,
-  "idle": {
-    "screensaver": 150,
-    "lock": 300
-  },
   "bar": {
-    "position": "top",
-    "transparent": false,
+    "background": "opaque",
     "centerAnchor": "omarchy.clock",
     "layout": {
-      "left": [
-        {
-          "id": "omarchy.menu"
-        },
-        {
-          "id": "omarchy.workspaces"
-        },
-        {
-          "id": "omarchy.active-window"
-        },
-        {
-          "id": "omarchy.media"
-        }
-      ],
       "center": [
         {
+          "alwaysShow": true,
           "id": "omarchy.indicators"
         },
         {
-          "id": "omarchy.clock",
+          "birthYear": 1993,
           "format": "ddd d MMM HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
-          "verticalFormat": "HH\n—\nmm",
-          "birthYear": 1993,
-          "lifeExpectancy": 65
+          "id": "omarchy.clock",
+          "lifeExpectancy": 65,
+          "verticalFormat": "HH\n—\nmm"
         },
         {
           "id": "omarchy.keyboard-layout"
@@ -45,9 +26,38 @@
           "id": "omarchy.system-update"
         }
       ],
+      "centerBegin": [],
+      "centerEnd": [
+        {
+          "id": "omarchy.media"
+        }
+      ],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "omarchy.workspaces"
+        },
+        {
+          "id": "omarchy.active-window"
+        }
+      ],
       "right": [
         {
           "id": "omarchy.tray"
+        },
+        {
+          "cardWidth": 112,
+          "duration": 1300,
+          "edgeEnabled": true,
+          "id": "pablopunk.workspace-overview",
+          "orientation": "vertical",
+          "verticalSide": "left"
+        },
+        {
+          "hideWhenDisconnected": false,
+          "id": "superwhisper.pods"
         },
         {
           "id": "artemisa81.wordsmith"
@@ -56,13 +66,13 @@
           "id": "omarchy.tailscale"
         },
         {
-          "id": "omarchy.agents"
-        },
-        {
           "id": "omarchy.bluetooth"
         },
         {
           "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.mv7plus"
         },
         {
           "id": "omarchy.audio"
@@ -73,8 +83,36 @@
         {
           "id": "omarchy.monitor"
         }
+      ],
+      "tray": [
+        {
+          "id": "io.github.glasschan.appimage"
+        }
       ]
-    }
+    },
+    "position": "top"
+  },
+  "cloneSourceRestores": [
+    "io.github.sirjul1337.lock-explorer"
+  ],
+  "disabledPlugins": [
+    "omarchy.lock"
+  ],
+  "dock": {
+    "background": "auto",
+    "pinned": [
+      "folio",
+      "ardia",
+      "foot",
+      "spotifin.appimage_v0_10_2",
+      "omacalc",
+      "omawrite"
+    ],
+    "visibility": "hidden"
+  },
+  "idle": {
+    "lock": 300,
+    "screensaver": 150
   },
   "plugins": [
     {
@@ -87,10 +125,5 @@
       "id": "bobbynicholas.omaland"
     }
   ],
-  "disabledPlugins": [
-    "omarchy.lock"
-  ],
-  "cloneSourceRestores": [
-    "io.github.sirjul1337.lock-explorer"
-  ]
+  "version": 1
 }

@@ -50,11 +50,27 @@ hl.window_rule({
   border_size = 0,
 })
 
+-- Ardia picture-in-picture (class "ardia-pip-<id>", title is localized):
+-- small, floating, pinned to every workspace, bottom-right corner.
+o.window({ class = "^ardia-pip-.*$" }, {
+  float = true,
+  pin = true,
+  size = { 400, 225 },
+  keep_aspect_ratio = true,
+  border_size = 0,
+  ["hyprbars:no_bar"] = true,
+  move = { "(monitor_w-window_w-40)", "(monitor_h-window_h-40)" },
+})
+
 -- >>> omaland managed block >>>
 -- Written by Omaland. Safe to hand-edit: Omaland re-reads this block
 -- every time it opens, and only ever rewrites what's between the fences.
 o.window(".*", { opacity = "1 1" })
 -- <<< omaland managed block <<<
+
+-- Ardia PiP opacity: after the Omaland block so its "opacity 1 1" for every
+-- window doesn't override it.
+o.window({ class = "^ardia-pip-.*$" }, { opacity = "0.85 0.85", no_blur = true })
 
 
 -- Nevermind: shortcuts and window rules. Remove this line and the next to turn them off.

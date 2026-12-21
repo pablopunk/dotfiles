@@ -51,6 +51,9 @@ bind(combo(SUPER, "Q"), "Close window", hl.dsp.window.close())
 hl.unbind(combo(SUPER, "RETURN"))  -- was: Terminal
 bind_hyper("T", "Terminal", { omarchy = "terminal" })
 
+-- Quake console: HYPER+SHIFT+T (alongside the default SUPER+`).
+bind(combo(HYPER_SHIFT, "T"), "Toggle Quake console", hl.dsp.workspace.toggle_special("qconsole"))
+
 -- Vim-style window focus with HYPER + h/j/k/l.
 -- Only the axis matching the workspace slide animation hops workspaces when
 -- no window lies in that direction; the other axis stays inside the current

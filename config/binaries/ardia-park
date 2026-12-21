@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Keep Ardia running with one window parked on a hidden special workspace.
+#
+# Ardia quits when its last window closes, so the next HYPER+G pays a full
+# cold start (~570ms). Ardia has no "keep running in the background" setting
+# and its build lacks Chromium's --keep-alive-for-test, so a parked window is
+# what keeps the process alive; ardia-new-window then always takes the fast
+# socket handoff (~90ms). Run at login from hypr/autostart.lua.
+
+parked="special:ardia-parked"
+class="dev.ardia.browser"
+
+ardia_windows() {
+  hyprctl clients -j | jq -r --arg c "$class" '.[] | select(.class == $c) | .address'
+}
+
+# Already parked: nothing to do.
+if hyprctl clients -j | jq -e --arg c "$class" --arg w "$parked" \
+  'any(.[]; .class == $c and .workspace.name == $w)' >/dev/null; then
+  exit 0
+fi
+
+before=$(ardia_windows)
+"$HOME/.bin/ardia-new-window"
+
+# Park the window that just appeared, without following it there.
+for _ in $(seq 100); do
+  for address in $(ardia_windows); do
+    grep -qxF "$address" <<<"$before" && continue
+    hyprctl dispatch "hl.dsp.window.move({ workspace = '$parked', follow = false, window = 'address:$address' })" >/dev/null
+    exit 0
+  done
+  sleep 0.1
+done
+
+echo "ardia-park: no new Ardia window appeared" >&2
+exit 1

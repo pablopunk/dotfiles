@@ -449,6 +449,11 @@ bind(combo(SUPER, "X"), "Universal cut", send_ctrl("X"))
 -- Disable SUPER+SHIFT+SPACE (was: Toggle top bar).
 hl.unbind(combo(SUPER_SHIFT, "SPACE"))
 
+-- Disable monitor scaling on SUPER (+ALT) + "-" (code:61 on the Spanish
+-- layout, "/" on US). Scale stays as set in monitors.lua.
+hl.unbind(combo(SUPER, "code:61"))        -- was: Monitor scaling up
+hl.unbind(combo(SUPER .. " + ALT", "code:61"))  -- was: Monitor scaling down
+
 -- SUPER+S (was: Toggle scratchpad) is now the app "Save" shortcut above.
 
 -- Dictation: HYPER+V hold-to-talk. Superwhisper registers the key itself (its

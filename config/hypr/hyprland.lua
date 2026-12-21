@@ -55,6 +55,7 @@ hl.window_rule({
 o.window({ class = "^ardia-pip-.*$" }, {
   float = true,
   pin = true,
+  no_initial_focus = true,
   size = { 400, 225 },
   keep_aspect_ratio = true,
   border_size = 0,

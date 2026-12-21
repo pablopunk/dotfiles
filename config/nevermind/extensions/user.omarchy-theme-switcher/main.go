@@ -30,6 +30,21 @@ func RunAction(ctx api.Context, in api.Invocation) (api.Result, error) {
  return api.Result{}, fmt.Errorf("Unknown action")
 }
 
+func themeColor(name string) api.Color {
+ n := strings.ToLower(name)
+ switch {
+ case strings.Contains(n,"rose"), strings.Contains(n,"sakura"), strings.Contains(n,"pink"): return api.ColorPink
+ case strings.Contains(n,"dracula"), strings.Contains(n,"catppuccin"), strings.Contains(n,"purple"), strings.Contains(n,"violet"): return api.ColorPurple
+ case strings.Contains(n,"gruvbox"), strings.Contains(n,"orange"), strings.Contains(n,"sunset"), strings.Contains(n,"ember"): return api.ColorOrange
+ case strings.Contains(n,"nord"), strings.Contains(n,"tokyo"), strings.Contains(n,"blue"), strings.Contains(n,"ocean"): return api.ColorBlue
+ case strings.Contains(n,"everforest"), strings.Contains(n,"green"), strings.Contains(n,"forest"): return api.ColorGreen
+ case strings.Contains(n,"solarized"), strings.Contains(n,"yellow"): return api.ColorYellow
+ case strings.Contains(n,"red"), strings.Contains(n,"ruby"): return api.ColorRed
+ case strings.Contains(n,"teal"), strings.Contains(n,"cyan"): return api.ColorTeal
+ }
+ return api.ColorNone
+}
+
 func LoadItems(ctx api.Context, loader string) ([]api.Item, error) {
  if loader != "themes" { return nil, fmt.Errorf("Unknown loader") }
  if ctx.System().OS() != "linux" { return nil, fmt.Errorf("Omarchy themes require Linux with Omarchy installed") }
@@ -41,7 +56,8 @@ func LoadItems(ctx api.Context, loader string) ([]api.Item, error) {
   name := strings.TrimSpace(line)
   if name == "" { continue }
   a := api.Run("set", "Apply Theme", map[string]string{"name":name})
-  items = append(items, api.Item{ID:name, Title:name, Primary:api.Primary(a)})
+  color := themeColor(name)
+  items = append(items, api.Item{ID:name, Title:name, Icon:"palette", Appearance:&api.Appearance{Foreground:color}, Primary:api.Primary(a)})
  }
  return items, nil
 }

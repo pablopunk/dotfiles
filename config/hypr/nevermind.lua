@@ -2,10 +2,10 @@
 -- Hyprland 0.57.2, lua format.
 
 -- >>> shortcuts
-hl.bind("SUPER + CTRL + ALT + space", hl.dsp.exec_cmd("/home/pol/.local/bin/nevermind run palette-toggle"))
-hl.bind("SUPER + CTRL + ALT + V", hl.dsp.exec_cmd("/home/pol/.local/bin/nevermind run command:dictate"))
-hl.bind("SUPER + CTRL + ALT + Y", hl.dsp.exec_cmd("/home/pol/.local/bin/nevermind run extension:nevermind.floating-notes:toggle-floating-notes"))
-hl.bind("SUPER + SHIFT + 2", hl.dsp.exec_cmd("/home/pol/.local/bin/nevermind run extension:local.screenshots:screenshots.grid"))
+hl.bind("SUPER + CTRL + ALT + space", hl.dsp.exec_cmd("/home/pol/.local/nevermind.app/nevermind run palette-toggle"))
+hl.bind("SUPER + CTRL + ALT + V", hl.dsp.exec_cmd("/home/pol/.local/nevermind.app/nevermind run command:dictate"))
+hl.bind("SUPER + CTRL + ALT + Y", hl.dsp.exec_cmd("/home/pol/.local/nevermind.app/nevermind run extension:nevermind.floating-notes:toggle-floating-notes"))
+hl.bind("SUPER + SHIFT + 2", hl.dsp.exec_cmd("/home/pol/.local/nevermind.app/nevermind run extension:local.screenshots:screenshots.grid"))
 -- <<< shortcuts
 
 -- >>> appearance

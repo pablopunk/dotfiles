@@ -1,7 +1,7 @@
 {
   "version": 1,
   "settings": {
-    "paletteHotkey": "Alt+Space",
+    "paletteHotkey": "Command+Control+Alt+Space",
     "hyperKey": "Command+Control+Alt",
     "errorReporting": true,
     "updateChannel": "dev",
@@ -126,6 +126,9 @@
       },
       "user.t3-thread": {
         "capabilities": "ai,desktop.apps,desktop.selection,network,system"
+      },
+      "user.omarchy-theme-switcher": {
+        "capabilities": "shell"
       }
     }
   },

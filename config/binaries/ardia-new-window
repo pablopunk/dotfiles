@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Open a new Ardia window as fast as possible.
+#
+# Launching /usr/bin/ardia while Ardia is already running starts a whole second
+# browser process (~200ms) only for it to pass its command line to the running
+# one over the profile's singleton socket and exit. Send the command line to
+# that socket ourselves instead (the same handoff omarchy-cmd-browser-handoff
+# does for Chromium/Brave/Chrome, which it doesn't know Ardia for), and fall
+# back to a normal launch when Ardia isn't running.
+
+data_dir="${XDG_CONFIG_HOME:-$HOME/.config}/ardia"
+socket="$data_dir/SingletonSocket"
+
+# Send the same argv /usr/lib/ardia/ardia-launch would build: without
+# --ardia-shared-wayland-display the running Ardia ACKs but opens no window.
+if [[ -S $socket && -O $socket ]] && command -v socat >/dev/null; then
+  reply=$({
+    printf 'START\0%s\0/usr/lib/ardia/ardia' "$PWD"
+    printf '\0%s' --ardia-shared-wayland-display --ozone-platform=wayland \
+      "--user-data-dir=$data_dir" "$@"
+  } | socat -t2 - "UNIX-CONNECT:$socket" 2>/dev/null)
+  [[ $reply == "ACK" ]] && exit 0
+fi
+
+exec omarchy launch browser "$@"

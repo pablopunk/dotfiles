@@ -359,8 +359,10 @@ end
 -- hyprview doesn't build on Hyprland 0.56.2 yet; binding is inert until then.
 bind(combo(HYPER, "O"), "Window overview", "hyprctl dispatch hyprview:toggle")
 
--- Browser: HYPER+G.
-bind_hyper("G", "Browser", { launch = "omarchy launch browser" })
+-- Browser: HYPER+G opens a new Ardia window. ardia-new-window hands it to the
+-- running Ardia over its socket (~100ms) instead of starting a second browser
+-- process (~260ms), and falls back to `omarchy launch browser` when closed.
+bind_hyper("G", "Browser", os.getenv("HOME") .. "/.bin/ardia-new-window")
 
 -- 1Password: SUPER+SHIFT+1 (replaces moving a window to workspace 1).
 hl.unbind(combo(SUPER_SHIFT, "code:10"))

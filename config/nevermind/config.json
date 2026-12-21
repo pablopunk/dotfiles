@@ -1,11 +1,11 @@
 {
   "version": 1,
   "settings": {
-    "paletteHotkey": "Command+Space",
+    "paletteHotkey": "Alt+Space",
     "hyperKey": "Command+Control+Alt",
     "errorReporting": true,
     "updateChannel": "dev",
-    "menuBarIconStyle": "gold-dot-bolt"
+    "menuBarIconStyle": "dot-bolt"
   },
   "shortcuts": {
     "extension-root:nevermind.apps:app:/Applications/Ardia.app": "Command+Control+Alt+A",

@@ -305,7 +305,19 @@ for workspace = 1, 10 do
   local key = "code:" .. tostring(workspace + 9)
   bind(combo(HYPER, key), "Switch to workspace " .. workspace, o.workspaces.focus(workspace))
   bind(combo(HYPER_SHIFT, key), "Move window to workspace " .. workspace, o.workspaces.move_window(workspace))
+
+  -- Drop the SUPER originals (switch, move, move silently). SUPER+SHIFT+1 is
+  -- 1Password (bound above, so skipped). Nevermind's SUPER+SHIFT+2 binds the
+  -- "2" keysym, not the keycode, so it is unaffected.
+  hl.unbind(combo(SUPER, key))
+  if workspace > 1 then hl.unbind(combo(SUPER_SHIFT, key)) end
+  hl.unbind(combo(SUPER .. " + SHIFT + ALT", key))
 end
+
+-- macOS-style screenshots: CMD+SHIFT+3 fullscreen, CMD+SHIFT+4 area.
+-- Bound after the loop above, which unbinds SUPER+SHIFT+digits.
+bind(combo(SUPER_SHIFT, "code:12"), "Fullscreen screenshot", "omarchy-capture-screenshot fullscreen")
+bind(combo(SUPER_SHIFT, "code:13"), "Area screenshot", "omarchy-capture-screenshot")
 
 -- Previously visited workspace: HYPER+TAB.
 bind(combo(HYPER, "TAB"), "Former workspace", hl.dsp.focus({ workspace = "previous" }))

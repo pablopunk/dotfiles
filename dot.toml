@@ -339,7 +339,7 @@ link."config/xremap/xremap.service" = "~/.config/systemd/user/xremap.service"
 postlink = "bash ./config/xremap/setup.sh"
 
 [omarchy]
-link."config/t3/mono.py" = "~/.config/omarchy/hooks/theme-set.d/t3-mono.hook"
+link."config/t3/mono.hook" = "~/.config/omarchy/hooks/theme-set.d/t3-mono.hook"
 os = ["linux"]
 link."config/omarchy/extensions/omarchy-menu.jsonc" = "~/.config/omarchy/extensions/omarchy-menu.jsonc"
 link."config/omarchy/hooks/theme-set.d/nvim-theme.hook" = "~/.config/omarchy/hooks/theme-set.d/nvim-theme.hook"

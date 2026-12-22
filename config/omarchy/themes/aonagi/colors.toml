@@ -1,0 +1,96 @@
+# Metadata reference
+# These Base24 slots document the canonical source palette. Current Omarchy
+# templates only use them if a template explicitly references {{ baseNN }}.
+base00 = "#302270" # Night Crossing - default background
+base01 = "#4b3392" # Violet Platform - lighter background
+base02 = "#6a55d6" # Glass Wake      - selection background
+base03 = "#aa8acf" # Wisteria Rail   - comments / muted text
+base04 = "#a39fe3" # Mist Lantern    - dark foreground
+base05 = "#86f3f5" # Aonagi Foam     - default foreground
+base06 = "#b8f7f9" # Moonwake        - light foreground
+base07 = "#e2fdff" # Pale Surf       - brightest foreground
+base08 = "#ff50cf" # Neon Camellia   - red / error
+base09 = "#f4c379" # Storefront Gold - orange / warning
+base0A = "#f3f370" # Crossing Lamp   - yellow
+base0B = "#96f47c" # Totoro Leaf     - green
+base0C = "#75c4f4" # Rain Channel    - cyan
+base0D = "#898efa" # Tide Glass      - blue
+base0E = "#d084e7" # Wisteria Bloom  - purple
+base0F = "#c56fa9" # Plum Static     - brown / special
+base10 = "#2a1c68" # Deep Crossing   - darker background
+base11 = "#221653" # Midnight Rail   - darkest background
+base12 = "#f589c6" # Sakura Static   - bright red
+base13 = "#fff3a6" # Lantern Bloom   - bright orange / yellow
+base14 = "#cbeec4" # Soft Leaf       - bright green
+base15 = "#90d6ef" # Sea Mist        - bright cyan
+base16 = "#c0bdff" # High Tide Glass - bright blue
+base17 = "#efa8ff" # Dream Wisteria  - bright purple
+
+# Base24 Omarchy implementation keys
+# Semantic keys consumed by the current Omarchy template renderer.
+mode = "dark"
+
+background = "#302270"
+foreground = "#86f3f5"
+bg = "#302270"
+dark_bg = "#2a1c68"
+darker_bg = "#221653"
+lighter_bg = "#4b3392"
+selection = "#6a55d6"
+muted = "#aa8acf"
+dark_fg = "#a39fe3"
+fg = "#86f3f5"
+light_fg = "#b8f7f9"
+bright_fg = "#e2fdff"
+
+# Long-form aliases consumed by Omarchy 4 templates.
+dark_background = "#2a1c68"
+darker_background = "#221653"
+lighter_background = "#4b3392"
+dark_foreground = "#a39fe3"
+light_foreground = "#b8f7f9"
+bright_foreground = "#e2fdff"
+
+accent = "#898efa"
+red = "#ff50cf"
+orange = "#f4c379"
+yellow = "#f3f370"
+green = "#96f47c"
+cyan = "#75c4f4"
+blue = "#898efa"
+magenta = "#d084e7"
+purple = "#d084e7"
+brown = "#c56fa9"
+bright_red = "#f589c6"
+bright_yellow = "#fff3a6"
+bright_green = "#cbeec4"
+bright_cyan = "#90d6ef"
+bright_blue = "#c0bdff"
+bright_magenta = "#efa8ff"
+bright_purple = "#efa8ff"
+
+cursor = "#e2fdff"
+
+selection_foreground = "#221653"
+selection_background = "#898efa"
+
+active_border_color = "#a39fe3"
+
+# Legacy colors.toml keys
+# ANSI colorN entries are preserved from the original terminal/syntax palette.
+color0 = "#302270"
+color1 = "#ff50cf"
+color2 = "#96f47c"
+color3 = "#f3f370"
+color4 = "#898efa"
+color5 = "#d084e7"
+color6 = "#75c4f4"
+color7 = "#86f3f5"
+color8 = "#aa8acf"
+color9 = "#f589c6"
+color10 = "#cbeec4"
+color11 = "#fff3a6"
+color12 = "#c0bdff"
+color13 = "#efa8ff"
+color14 = "#90d6ef"
+color15 = "#e2fdff"

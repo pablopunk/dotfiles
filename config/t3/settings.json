@@ -74,6 +74,9 @@
     }
   ],
   "threadGroupsEnabled": true,
+  "disabledAgentMcpServers": [
+    "plugin:cloudflare:cloudflare"
+  ],
   "sidebarAutoSettleKeepPullRequests": true,
   "sidebarAutoSettleOnMerge": false,
   "defaultTheme": "mono",

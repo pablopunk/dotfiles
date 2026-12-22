@@ -1,0 +1,27 @@
+{
+    "name": "theme-aether",
+    "displayName": "Aether Theme",
+    "description": "Aether-powered Aonagi color theme for Visual Studio Code",
+    "publisher": "local",
+    "version": "1.0.0",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/OldJobobo/omarchy-aonagi-theme.git"
+    },
+    "files": [
+        "themes/aether-color-theme.json"
+    ],
+    "engines": {
+        "vscode": "^1.70.0"
+    },
+    "categories": ["Themes"],
+    "contributes": {
+        "themes": [
+            {
+                "label": "Aether",
+                "uiTheme": "vs-dark",
+                "path": "./themes/aether-color-theme.json"
+            }
+        ]
+    }
+}

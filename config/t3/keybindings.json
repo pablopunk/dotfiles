@@ -124,11 +124,6 @@
     "when": "!terminalFocus && !previewFocus"
   },
   {
-    "key": "mod+d",
-    "command": "terminal.split",
-    "when": "terminalFocus"
-  },
-  {
     "key": "mod+n",
     "command": "terminal.new",
     "when": "terminalFocus"

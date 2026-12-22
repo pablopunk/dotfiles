@@ -1,0 +1,3 @@
+#!/bin/bash
+# Omarchy runs hooks with bash, so hand off to the Python renderer next to this file.
+exec python3 "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/mono.py" "$@"

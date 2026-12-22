@@ -23,8 +23,8 @@
     "extension:nevermind.floating-notes:toggle-floating-notes": "Command+Control+Alt+Y",
     "extension:nevermind.menus:search-menu-items": "Command+Shift+M",
     "extension-root:nevermind.apps:app:/Applications/zoom.us.app": "Command+Control+Alt+Z",
-    "extension-root:nevermind.dictation:dictation": "Command+Control+Alt+V",
-    "extension-root:nevermind.apps:app:/Applications/Rex.app": "Command+Control+Alt+T"
+    "extension-root:nevermind.apps:app:/Applications/Rex.app": "Command+Control+Alt+T",
+    "extension-root:nevermind.dictation:dictation": "Command+Control+Alt+V"
   },
   "ai": {
     "defaultModel": "smart"

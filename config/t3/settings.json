@@ -1,0 +1,143 @@
+{
+  "favorites": [],
+  "storageCleanup": {
+    "worktreeKeepWhen": "tracked-changes",
+    "worktreeAfterDays": 2,
+    "worktreeSettledAfterDays": 2,
+    "worktreeOnMerge": true,
+    "worktreeOnDelete": true,
+    "worktreeUnchanged": true
+  },
+  "fastWorktreeCheckout": true,
+  "defaultAutoPull": true,
+  "defaultModelSelection": {
+    "instanceId": "claudeAgent",
+    "model": "claude-opus-5-5",
+    "options": [
+      {
+        "id": "effort",
+        "value": "medium"
+      }
+    ]
+  },
+  "fallbackModelSelection": {
+    "instanceId": "codex",
+    "model": "gpt-6.2-sol",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "medium"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      },
+      {
+        "id": "cyberAccessProgram",
+        "value": "standard"
+      }
+    ]
+  },
+  "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "enableAgentDeviceAccess": true,
+  "enableDeviceSupport": true,
+  "deviceOnboardingCompleted": true,
+  "githubStarPromptDismissed": true,
+  "compactIdleThreads": true,
+  "idleCompaction": "beforeCacheExpires",
+  "snoozeLimitedThreads": true,
+  "autoResumeLimitedThreads": true,
+  "snoozePresets": [
+    {
+      "kind": "at",
+      "day": "today",
+      "time": "18:00"
+    },
+    {
+      "kind": "after",
+      "minutes": 60
+    },
+    {
+      "kind": "after",
+      "minutes": 120
+    },
+    {
+      "kind": "at",
+      "day": "tomorrow",
+      "time": "09:00"
+    },
+    {
+      "kind": "at",
+      "day": "monday",
+      "time": "09:00"
+    }
+  ],
+  "threadGroupsEnabled": true,
+  "sidebarAutoSettleKeepPullRequests": true,
+  "sidebarAutoSettleOnMerge": false,
+  "defaultTheme": "mono",
+  "defaultThemeSetAt": "2026-12-22T14:42:47.486Z",
+  "defaultThreadEnvMode": "worktree",
+  "textGenerationModelSelection": {
+    "instanceId": "opencode",
+    "model": "opencode/deepseek-v4.1-flash",
+    "options": [
+      {
+        "id": "variant",
+        "value": "low"
+      }
+    ]
+  },
+  "threadTitleInstructions": "Few words, goal of the thread",
+  "branchNamingMode": "custom",
+  "branchNameInstructions": "infer the linear ticket if any and use the id like unmod-xxxx-fix-this-thing..., if not just use a few words describing the goal of the thread",
+  "providerInstances": {
+    "codex": {
+      "driver": "codex",
+      "displayName": "Codex Maze",
+      "accentColor": "#960cea",
+      "enabled": true,
+      "usageAccess": "allowed",
+      "config": {
+        "binaryPath": "codex",
+        "homePath": "",
+        "shadowHomePath": "",
+        "customModels": []
+      }
+    },
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "displayName": "Claude Maze",
+      "accentColor": "#ea580c",
+      "enabled": true,
+      "usageAccess": "allowed",
+      "config": {
+        "homePath": "",
+        "customModels": [],
+        "launchArgs": ""
+      }
+    },
+    "grok": {
+      "driver": "grok",
+      "enabled": false,
+      "config": {
+        "binaryPath": "grok",
+        "customModels": []
+      }
+    },
+    "opencode": {
+      "driver": "opencode",
+      "displayName": "OpenCode",
+      "accentColor": "#24365c",
+      "enabled": true,
+      "usageAccess": "allowed",
+      "config": {}
+    },
+    "fx": {
+      "driver": "fx",
+      "displayName": "fx",
+      "enabled": true
+    }
+  }
+}

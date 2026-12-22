@@ -421,6 +421,13 @@ o.window({ class = "^com\\.onepassword\\.OnePassword$" }, { float = true })
 local function send_ctrl(key, shift)
   return function()
     local mods = shift and "CTRL SHIFT" or "CTRL"
+    -- Keep Ctrl+K for previous thread in T3. Super+K opens its palette.
+    if key == "K" and not shift then
+      local window = hl.get_active_window()
+      if window and window.class == "com.t3tools.T3Code" then
+        mods = "CTRL ALT"
+      end
+    end
     hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
     hl.timer(function()
       hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))

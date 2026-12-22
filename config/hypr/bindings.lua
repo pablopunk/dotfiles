@@ -141,6 +141,9 @@ local function focus_or_workspace(direction)
         if w.visible and w.workspace and w.workspace.id == ws_id
           and w.monitor and w.monitor.id == monitor.id
           and type(w.at) == "table" and type(w.size) == "table"
+          -- Never land on pinned windows (Ardia PiP): they follow every workspace.
+          and not w.pinned
+          and not tostring(w.class or ""):match("^ardia%-pip%-")
         then
           local cx = w.at.x + w.size.x / 2
           local cy = w.at.y + w.size.y / 2

@@ -56,15 +56,33 @@ o.window({ class = "^ardia-pip-.*$" }, {
   float = true,
   pin = true,
   no_initial_focus = true,
-  -- Never take focus (e.g. when switching to a workspace where it's pinned),
-  -- so focus left/right etc. keep working on the real windows.
-  no_focus = true,
   size = { 400, 225 },
   keep_aspect_ratio = true,
   border_size = 0,
   ["hyprbars:no_bar"] = true,
   move = { "(monitor_w-window_w-40)", "(monitor_h-window_h-40)" },
 })
+
+-- Hyprland focuses pinned windows when switching workspaces. Hand focus back
+-- to a real window, but only on workspace change so clicking the PiP still works.
+local function is_pip(w)
+  return w and tostring(w.class or ""):match("^ardia%-pip%-") ~= nil
+end
+
+local function unfocus_pip()
+  if not is_pip(hl.get_active_window()) then return end
+  local monitor = hl.get_active_monitor()
+  local ws = monitor and monitor.active_workspace
+  if not ws then return end
+  for _, w in ipairs(hl.get_windows()) do
+    if not is_pip(w) and w.visible and w.workspace and w.workspace.id == ws.id then
+      hl.dispatch(hl.dsp.focus({ window = "address:" .. w.address }))
+      return
+    end
+  end
+end
+
+hl.on("workspace.active", function() unfocus_pip() end)
 
 -- >>> omaland managed block >>>
 -- Written by Omaland. Safe to hand-edit: Omaland re-reads this block

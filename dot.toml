@@ -345,6 +345,8 @@ link."config/omarchy/extensions/omarchy-menu.jsonc" = "~/.config/omarchy/extensi
 link."config/omarchy/hooks/theme-set.d/nvim-theme.hook" = "~/.config/omarchy/hooks/theme-set.d/nvim-theme.hook"
 link."config/omarchy/themes" = "~/.config/omarchy/themes"
 link."config/omarchy/shell.json" = "~/.config/omarchy/shell.json"
+link."config/omarchy/defaults/agent" = "~/.config/omarchy/defaults/agent"
+postlink = "bash ./config/omarchy/plugins.sh"
 
 [agent-browser]
 check = "agent-browser"

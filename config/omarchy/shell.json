@@ -48,10 +48,10 @@
           "id": "omarchy.tray"
         },
         {
+          "id": "pablopunk.workspace-overview",
           "cardWidth": 112,
           "duration": 1300,
           "edgeEnabled": true,
-          "id": "pablopunk.workspace-overview",
           "orientation": "vertical",
           "verticalSide": "left"
         },

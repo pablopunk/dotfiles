@@ -1,5 +1,10 @@
 [
   {
+    "key": "mod+d",
+    "command": "terminal.split",
+    "when": "terminalFocus"
+  },
+  {
     "key": "escape",
     "command": "thread.stop",
     "when": "!terminalFocus && !previewFocus && (!editableFocus || (composerFocus && composerEmpty))"

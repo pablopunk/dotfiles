@@ -50,6 +50,11 @@ hl.window_rule({
   border_size = 0,
 })
 
+-- Titlebar: window buttons on the left, no app icon or title (Omarchy
+-- defaults to buttons right, icon left). The title is already off whenever
+-- the icon is on, so turning the icon off leaves a bare bar.
+hl.config({ plugin = { hyprbars = { bar_buttons_alignment = "left", bar_text_align = "left", bar_app_icon = false } } })
+
 -- Ardia picture-in-picture (class "ardia-pip-<id>", title is localized):
 -- small, floating, pinned to every workspace, bottom-right corner.
 o.window({ class = "^ardia-pip-.*$" }, {

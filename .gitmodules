@@ -1,0 +1,17 @@
+[submodule "config/omarchy/plugins/pablopunk.workspace-overview"]
+	path = config/omarchy/plugins/pablopunk.workspace-overview
+	url = https://github.com/pablopunk/omarchy-workspace-overview.git
+[submodule "config/omarchy/plugins/io.github.glasschan.appimage"]
+	path = config/omarchy/plugins/io.github.glasschan.appimage
+	url = https://github.com/glasschan/appimage-for-omarchy
+[submodule "config/omarchy/plugins/io.github.0x1ocean.server-mode"]
+	path = config/omarchy/plugins/io.github.0x1ocean.server-mode
+	url = https://github.com/0x1ocean/omarchy-server-mode.git
+[submodule "config/omarchy/themes/aonagi"]
+	path = config/omarchy/themes/aonagi
+	url = https://github.com/OldJobobo/omarchy-aonagi-theme.git
+	shallow = true
+[submodule "config/omarchy/themes/soft-echoes"]
+	path = config/omarchy/themes/soft-echoes
+	url = https://github.com/HANCORE-linux/omarchy-soft-echoes-theme.git
+	shallow = true

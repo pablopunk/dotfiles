@@ -48,14 +48,6 @@
           "id": "omarchy.tray"
         },
         {
-          "id": "pablopunk.workspace-overview",
-          "cardWidth": 112,
-          "duration": 1300,
-          "edgeEnabled": true,
-          "orientation": "vertical",
-          "verticalSide": "left"
-        },
-        {
           "hideWhenDisconnected": false,
           "id": "superwhisper.pods"
         },
@@ -90,6 +82,14 @@
       "tray": [
         {
           "id": "io.github.glasschan.appimage"
+        },
+        {
+          "id": "pablopunk.workspace-overview",
+          "cardWidth": 112,
+          "duration": 1300,
+          "edgeEnabled": true,
+          "orientation": "vertical",
+          "verticalSide": "left"
         }
       ]
     },

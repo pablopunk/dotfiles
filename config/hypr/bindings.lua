@@ -36,9 +36,9 @@ end
 
 -- Toggle Mousetrap's keyboard grid.
 -- Hyprland 0.56.2 silently drops "SPACE"-keysym binds with SHIFT during
--- config load, so the bind uses the space keycode (57) instead of the keysym.
+-- config load, so the bind uses the space keycode (65) instead of the keysym.
 hl.unbind(combo(SUPER_SHIFT, "SPACE"))  -- was: Toggle top bar
-bind("SUPER + SHIFT + code:57", "Toggle Mousetrap", hl.dsp.global("mousetrap:toggle"))
+bind("SUPER + SHIFT + code:65", "Toggle Mousetrap", hl.dsp.global("mousetrap:toggle"))
 
 -- Omarchy menu (default disabled via omarchy_default_bindings).
 -- bind(combo(SUPER, "SPACE"), "Omarchy menu", { menu = "root" })

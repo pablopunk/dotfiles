@@ -48,6 +48,9 @@
           "id": "omarchy.tray"
         },
         {
+          "id": "io.github.0x1ocean.server-mode"
+        },
+        {
           "hideWhenDisconnected": false,
           "id": "superwhisper.pods"
         },

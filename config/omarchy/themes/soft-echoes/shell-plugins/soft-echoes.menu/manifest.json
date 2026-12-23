@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "soft-echoes.menu",
+  "name": "Omarchy menu",
+  "version": "1.0.1",
+  "author": "Omarchy",
+  "description": "Quickshell-powered Omarchy command menu",
+  "kinds": [
+    "menu"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "menu": "Menu.qml"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.menu"
+  }
+}

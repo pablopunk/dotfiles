@@ -15,7 +15,6 @@
     "extension-root:nevermind.apps:app:/Applications/Spotifin.app": "Command+Control+Alt+W",
     "extension-root:nevermind.apps:app:/Applications/Telegram.app": "Command+Control+Alt+E",
     "extension-action:window-management:layout.almost-maximize": "Command+Control+Alt+M",
-    "extension-action:window-management:layout.reasonable-size": "Command+Control+Alt+C",
     "extension:nevermind.emoji-symbols:emoji-symbols": "Command+Shift+E",
     "extension:nevermind.clipboard:clipboard-history": "Command+Shift+V",
     "extension:local.screenshots:screenshots.grid": "Command+Shift+2",

@@ -1,0 +1,48 @@
+# Soft Echoes — explicit terminal palette and contrast pairs.
+[colors.primary]
+background = "#232631"
+foreground = "#e5d9d6"
+
+[colors.cursor]
+text = "#232631"
+cursor = "#cf8094"
+
+[colors.vi_mode_cursor]
+text = "#232631"
+cursor = "#b5bffe"
+
+[colors.search.matches]
+foreground = "#232631"
+background = "#ccc490"
+
+[colors.search.focused_match]
+foreground = "#232631"
+background = "#cf8094"
+
+[colors.footer_bar]
+foreground = "#232631"
+background = "#e5d9d6"
+
+[colors.selection]
+text = "#232631"
+background = "#929dae"
+
+[colors.normal]
+black = "#8c98a9"
+red = "#cf8094"
+green = "#98c09b"
+yellow = "#ccc490"
+blue = "#959ee3"
+magenta = "#c298d7"
+cyan = "#86bed3"
+white = "#d4ccca"
+
+[colors.bright]
+black = "#717d8f"
+red = "#eca2b4"
+green = "#bbdfbd"
+yellow = "#ded7aa"
+blue = "#b5bffe"
+magenta = "#e0b9f4"
+cyan = "#aaddf1"
+white = "#f5ebe7"

@@ -15,3 +15,6 @@
 	path = config/omarchy/themes/soft-echoes
 	url = https://github.com/HANCORE-linux/omarchy-soft-echoes-theme.git
 	shallow = true
+[submodule "config/omarchy/plugins/pablopunk.nommarchy"]
+	path = config/omarchy/plugins/pablopunk.nommarchy
+	url = https://github.com/pablopunk/nommarchy

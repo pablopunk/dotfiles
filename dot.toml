@@ -345,9 +345,7 @@ link."config/omarchy/hooks/theme-set.d/nvim-theme.hook" = "~/.config/omarchy/hoo
 link."config/omarchy/themes" = "~/.config/omarchy/themes"
 link."config/omarchy/shell.json" = "~/.config/omarchy/shell.json"
 link."config/omarchy/defaults/agent" = "~/.config/omarchy/defaults/agent"
-link."config/omarchy/plugins/pablopunk.workspace-overview" = "~/.config/omarchy/plugins/pablopunk.workspace-overview"
-link."config/omarchy/plugins/io.github.glasschan.appimage" = "~/.config/omarchy/plugins/io.github.glasschan.appimage"
-link."config/omarchy/plugins/io.github.0x1ocean.server-mode" = "~/.config/omarchy/plugins/io.github.0x1ocean.server-mode"
+link."config/omarchy/plugins" = "~/.config/omarchy/plugins"
 postlink = "omarchy-shell shell rescanPlugins"
 
 [agent-browser]

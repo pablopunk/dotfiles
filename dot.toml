@@ -339,7 +339,6 @@ link."config/xremap/xremap.service" = "~/.config/systemd/user/xremap.service"
 postlink = "bash ./config/xremap/setup.sh"
 
 [omarchy]
-link."config/t3/mono.hook" = "~/.config/omarchy/hooks/theme-set.d/t3-mono.hook"
 os = ["linux"]
 link."config/omarchy/extensions/omarchy-menu.jsonc" = "~/.config/omarchy/extensions/omarchy-menu.jsonc"
 link."config/omarchy/hooks/theme-set.d/nvim-theme.hook" = "~/.config/omarchy/hooks/theme-set.d/nvim-theme.hook"
@@ -369,5 +368,6 @@ postlink = "python3 ./config/t3/mono.py"
 os = ["mac", "linux"]
 link."config/t3/keybindings.json" = "~/.t3/userdata/keybindings.json"
 link."config/t3/themes" = "~/.t3/userdata/themes"
+link."config/t3/mono.hook" = "~/.config/omarchy/hooks/theme-set.d/t3-mono.hook"
 link."config/t3/settings.json" = "~/.t3/userdata/settings.json"
 link."config/t3/client-settings.json" = "~/.t3/userdata/client-settings.json"

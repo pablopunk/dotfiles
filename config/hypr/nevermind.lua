@@ -10,5 +10,8 @@ hl.bind("SUPER + SHIFT + 2", hl.dsp.exec_cmd("/home/pol/.local/nevermind.app/nev
 
 -- >>> appearance
 hl.window_rule({ name = "nevermind-undecorated", match = { class = "(nevermind)" }, border_size = 0 })
+if hl.plugin and hl.plugin.hyprbars then
+  hl.window_rule({ name = "nevermind-no-titlebar", match = { class = "(nevermind)" }, ["hyprbars:no_bar"] = true })
+end
 hl.layer_rule({ name = "nevermind-glass", match = { namespace = "(Nevermind|nevermind)" }, blur = true, ignore_alpha = 0.2 })
 -- <<< appearance

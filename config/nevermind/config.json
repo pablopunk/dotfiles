@@ -87,9 +87,6 @@
       "local.stage-manager-stages": {
         "capabilities": "desktop.apps,system"
       },
-      "local.syncthing-browser": {
-        "capabilities": ""
-      },
       "local.tailscale-machines": {
         "capabilities": "system"
       },

@@ -154,14 +154,9 @@ dot work gui          # Installs: "*" + "work" + "gui"
 - **`dot.toml`**: Main configuration file defining components, links, installs, and macOS defaults. This is the source of truth.
 - **Top-level files**: `README.md`, `.luarc.json`, `.gitignore`, and other global manifests.
 
-## Submodules
+## Repos inside this repo
 
-Omarchy plugins (`config/omarchy/plugins/*`) and some themes (`config/omarchy/themes/*`) are git submodules, listed in `.gitmodules`. `dot` clones the missing ones before linking, but never updates ones already cloned.
-
-```bash
-git submodule update --init          # after pulling: check out the pinned commits
-git submodule update --remote <path> # bump one to its latest upstream, then commit
-```
+Omarchy themes and plugins that are git repos are saved as submodules. `dot` handles them: just install or delete them, commit, and pull. Don't run submodule commands or strip their `.git`.
 
 ## Profile Strategy
 

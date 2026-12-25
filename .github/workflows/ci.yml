@@ -45,13 +45,13 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$PWD/.ci/bin:$HOME/.local/bin:$PATH"
-          dot --dry-run -v -i git -i zsh -i tmux -i vim -i neovim -i btop -i mise -i editorconfig -i ripgrep -i binaries -i syncthing -i tailscale -i java -i ghostty
+          dot --dry-run -v -i git -i zsh -i tmux -i vim -i neovim -i btop -i mise -i editorconfig -i ripgrep -i binaries -i tailscale -i java -i ghostty
 
       - name: Dry-run link cross-platform components
         run: |
           set -euo pipefail
           export PATH="$PWD/.ci/bin:$HOME/.local/bin:$PATH"
-          dot --dry-run -v -l git -l zsh -l tmux -l vim -l neovim -l btop -l mise -l editorconfig -l ripgrep -l binaries -l syncthing -l tailscale -l java -l ghostty
+          dot --dry-run -v -l git -l zsh -l tmux -l vim -l neovim -l btop -l mise -l editorconfig -l ripgrep -l binaries -l tailscale -l java -l ghostty
 
   dot-apply:
     runs-on: ubuntu-latest
@@ -106,4 +106,4 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$PWD/.ci/bin:$HOME/.local/bin:$PATH"
-          dot -v -i git -i zsh -i tmux -i vim -i neovim -i btop -i mise -i editorconfig -i ripgrep -i binaries -i syncthing -i tailscale -i java -i ghostty
+          dot -v -i git -i zsh -i tmux -i vim -i neovim -i btop -i mise -i editorconfig -i ripgrep -i binaries -i tailscale -i java -i ghostty

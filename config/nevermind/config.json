@@ -33,9 +33,6 @@
       "camera.view": {
         "capabilities": "camera"
       },
-      "github.issues": {
-        "capabilities": "system"
-      },
       "github.prs": {
         "capabilities": "system"
       },
@@ -116,9 +113,6 @@
       },
       "user.screen-urls": {
         "capabilities": "desktop.clipboard,ocr"
-      },
-      "user.weather-menubar": {
-        "capabilities": "network"
       },
       "user.t3-thread": {
         "capabilities": "ai,desktop.apps,desktop.selection,network,system"
